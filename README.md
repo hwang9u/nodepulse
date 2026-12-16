@@ -33,7 +33,7 @@ cd nodepulse
 - SwiftBar 플러그인 폴더 지정
 - 로그인 시 SwiftBar 자동 실행 등록
 
-설정 파일은 `groundx-monitor.env`이며 `.gitignore`로 Git에 올라가지 않습니다.
+설정 파일은 `nodepulse.env`이며 `.gitignore`로 Git에 올라가지 않습니다.
 
 ## SSH 인증
 
