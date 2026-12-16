@@ -7,15 +7,15 @@
 set -u
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_FILE="${GROUNDX_MONITOR_CONFIG:-$SCRIPT_DIR/groundx-monitor.env}"
+CONFIG_FILE="${NODEPULSE_CONFIG:-$SCRIPT_DIR/nodepulse.env}"
 if [ -r "$CONFIG_FILE" ]; then
   # shellcheck disable=SC1090
   . "$CONFIG_FILE"
 fi
 
-REMOTE_HOST="${GROUNDX_MONITOR_HOST:-}"
-REMOTE_USER="${GROUNDX_MONITOR_USER:-}"
-REMOTE_PORT="${GROUNDX_MONITOR_PORT:-22}"
+REMOTE_HOST="${NODEPULSE_REMOTE_HOST:-}"
+REMOTE_USER="${NODEPULSE_REMOTE_USER:-}"
+REMOTE_PORT="${NODEPULSE_REMOTE_PORT:-22}"
 
 if [ -z "$REMOTE_HOST" ] || [ -z "$REMOTE_USER" ]; then
   printf '⚠ configure SSH | color=red\n'
