@@ -20,7 +20,7 @@ fi
 SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
 PLUGIN_DIR="${SWIFTBAR_PLUGIN_DIR:-$HOME/Documents/SwiftBarPlugins}"
 LAUNCH_AGENT_DIR="$HOME/Library/LaunchAgents"
-LAUNCH_AGENT_LABEL="com.codex.swiftbar-groundx"
+LAUNCH_AGENT_LABEL="com.codex.nodepulse"
 LAUNCH_AGENT_PATH="$LAUNCH_AGENT_DIR/$LAUNCH_AGENT_LABEL.plist"
 
 mkdir -p "$PLUGIN_DIR" "$LAUNCH_AGENT_DIR"
@@ -28,10 +28,10 @@ install -m 755 "$SCRIPT_DIR/remote-resources.30s.sh" "$PLUGIN_DIR/remote-resourc
 
 umask 077
 {
-  printf 'GROUNDX_MONITOR_HOST=%q\n' "$REMOTE_HOST"
-  printf 'GROUNDX_MONITOR_USER=%q\n' "$REMOTE_USER"
-  printf 'GROUNDX_MONITOR_PORT=%q\n' "$REMOTE_PORT"
-} > "$PLUGIN_DIR/groundx-monitor.env"
+  printf 'NODEPULSE_REMOTE_HOST=%q\n' "$REMOTE_HOST"
+  printf 'NODEPULSE_REMOTE_USER=%q\n' "$REMOTE_USER"
+  printf 'NODEPULSE_REMOTE_PORT=%q\n' "$REMOTE_PORT"
+} > "$PLUGIN_DIR/nodepulse.env"
 
 defaults write com.ameba.SwiftBar PluginDirectory -string "$PLUGIN_DIR"
 install -m 644 "$SCRIPT_DIR/$LAUNCH_AGENT_LABEL.plist" "$LAUNCH_AGENT_PATH"
